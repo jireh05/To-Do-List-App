@@ -1,7 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Button, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { GoalInput } from './GoalInput';
+import { Button, FlatList, StyleSheet, View } from 'react-native';
+import { GoalItem } from './GoalItem';
+import { GoalInput } from './Goalinput';
 
 
 export default function HomeScreen() {
@@ -52,17 +53,6 @@ export default function HomeScreen() {
     </>
     
     );}
-
-function GoalItem({ text, onDelete }: { text: string; onDelete: () => void }) {
-  return (
-    <Pressable
-      onPress={onDelete}
-      style={({ pressed }) => [styles.goalItem, pressed && styles.pressedItem]}
-      android_ripple={{ color: '#210644' }}
-    >
-      <Text style={styles.goalText}>{text}</Text>
-    </Pressable>
-  );
 
 const styles = StyleSheet.create({
   appcontainer: {
